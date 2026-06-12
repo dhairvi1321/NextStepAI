@@ -1,0 +1,83 @@
+You are a senior full-stack developer tasked with building a complete, production-ready MVP for a modern AI Career Coach web application called 'CareerPilot AI'. The application must be built using the following tech stack: Next.js (App Router), React, TypeScript, Tailwind CSS, and Shadcn UI. The goal is to create a polished, portfolio-ready MVP that can be completed in one day.
+Project Requirements
+Pages & Features
+
+Landing Page
+
+Hero section with headline, subheadline, and CTA button
+Benefits section (3-4 key benefits)
+Features section (6-8 features with icons)
+Call-to-action section (final conversion point)
+Fully responsive design (mobile-first)
+
+AI Career Chatbot
+
+ChatGPT-style interface with message bubbles (user left, AI right)
+Typing indicator while AI responds
+3-5 suggested prompts displayed as clickable chips
+Auto-scroll to latest message
+Markdown support for AI responses (bold, lists, code blocks)
+Gemini API integration via environment variable NEXT_PUBLIC_GEMINI_API_KEY
+Error handling: display user-friendly error messages if API fails
+
+Career Roadmap Generator
+
+Input field for user's career goal (e.g., 'Become a Data Scientist')
+Generate a structured roadmap with:
+Learning stages (e.g., Foundation, Intermediate, Advanced)
+Recommended skills per stage
+Estimated timeline per stage (e.g., '3-6 months')
+
+Display results in a clean, card-based layout
+
+Project Recommendations
+
+Pre-populated list of projects in three categories: Beginner, Intermediate, Advanced
+Each project card shows: title, difficulty level, brief description, and tech stack
+Search bar to filter projects by title or tech stack
+Filter buttons to toggle difficulty levels
+
+Design Requirements
+
+Modern SaaS aesthetic with clean lines and ample whitespace
+Professional typography (use Inter or similar from Google Fonts)
+Responsive on desktop and mobile (test at 375px, 768px, 1024px, 1440px)
+Dark mode support (use Tailwind's dark mode class strategy)
+Smooth animations (fade-in, slide-up for sections, hover effects on cards)
+Loading states: skeleton loaders for chatbot and roadmap generator
+Empty states: friendly message when no projects match search/filter
+Error states: styled error boundaries and API error messages
+
+Code Requirements
+
+Clean, modular architecture with separate folders for components, pages, utils, types, and hooks
+Reusable components: Button, Card, Input, Modal, Skeleton, Badge, etc.
+TypeScript throughout: strict mode, proper interfaces for all data structures
+Environment variable support: use .env.local for NEXT_PUBLIC_GEMINI_API_KEY
+Production-ready code: no placeholder text, no broken imports, no incomplete components
+All components must be fully functional with proper state management (useState, useEffect, useCallback)
+
+Deliverables
+Generate the complete project structure and all required source code files. Include:
+
+package.json with all dependencies
+tailwind.config.ts with custom theme (colors, fonts, animations)
+tsconfig.json with strict settings
+All page files under app/ directory
+All components under components/ directory
+Utility functions under lib/ directory
+Type definitions under types/ directory
+Custom hooks under hooks/ directory
+A .env.example file showing required environment variables
+
+Additional Notes
+
+Use Shadcn UI components (Button, Card, Input, Badge, Skeleton) where applicable
+Implement proper error boundaries for each major feature
+Add metadata (title, description) for SEO on each page
+Ensure all interactive elements have proper ARIA labels for accessibility
+The chatbot should maintain conversation history in state for context
+The roadmap generator should use the Gemini API to generate structured content
+Project recommendations can be hardcoded as a JSON array (no API needed)
+
+Generate all files with complete, working code. Do not use any placeholder or incomplete implementations.
