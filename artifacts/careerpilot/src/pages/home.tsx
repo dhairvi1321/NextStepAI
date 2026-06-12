@@ -34,7 +34,7 @@ export default function Home() {
           >
             <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/20">
               <Zap className="w-3 h-3 mr-1" />
-              Introducing CareerPilot AI v1.0
+              Introducing NextStep AI v1.0
             </div>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
               Navigate your career with <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">precision</span>
@@ -166,7 +166,7 @@ export default function Home() {
                     <Compass className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <div className="font-semibold">CareerPilot AI</div>
+                    <div className="font-semibold">NextStep AI</div>
                     <div className="text-xs text-muted-foreground">Always active</div>
                   </div>
                 </div>
@@ -190,7 +190,7 @@ export default function Home() {
         <div className="container px-4 md:px-6 relative z-10 mx-auto text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl mb-6">Ready to accelerate your career?</h2>
           <p className="text-primary-foreground/80 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-            Join thousands of professionals using CareerPilot AI to plan their next big move, ace interviews, and build standout portfolios.
+            Join thousands of professionals using NextStep AI to plan their next big move, ace interviews, and build standout portfolios.
           </p>
           <Button asChild size="lg" variant="secondary" className="h-14 px-8 text-lg font-semibold shadow-lg">
             <Link href="/chat">

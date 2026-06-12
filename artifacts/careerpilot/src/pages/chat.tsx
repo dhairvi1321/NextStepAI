@@ -19,7 +19,7 @@ const SUGGESTED_PROMPTS = [
 export default function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([{
     role: "assistant",
-    content: "Hello! I'm CareerPilot AI, your personal career coach. How can I help you advance your career today?"
+    content: "Hello! I'm NextStep AI, your personal career coach. How can I help you advance your career today?"
   }]);
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);

@@ -13,7 +13,7 @@ function getGeminiClient(): GoogleGenAI {
   return new GoogleGenAI({ apiKey });
 }
 
-const SYSTEM_PROMPT = `You are CareerPilot AI, an expert AI career coach. You help professionals with:
+const SYSTEM_PROMPT = `You are NextStep AI, an expert AI career coach. You help professionals with:
 - Career planning and transitions
 - Skill development and learning paths
 - Interview preparation and job search strategies

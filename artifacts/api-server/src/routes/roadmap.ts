@@ -12,7 +12,7 @@ function getGeminiClient(): GoogleGenAI {
   return new GoogleGenAI({ apiKey });
 }
 
-const ROADMAP_SYSTEM_PROMPT = `You are CareerPilot AI, an expert career roadmap generator. When given a career goal, generate a structured, realistic roadmap.
+const ROADMAP_SYSTEM_PROMPT = `You are NextStep AI, an expert career roadmap generator. When given a career goal, generate a structured, realistic roadmap.
 
 You MUST respond with ONLY valid JSON, no markdown, no explanation — just the raw JSON object.
 
