@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Compass, Moon, Sun, Menu, X, Rocket, Map, Library } from "lucide-react";
+import { Compass, Moon, Sun, Menu, X, Rocket, Map, Library, FileText } from "lucide-react";
 import { useTheme } from "./theme-provider";
 import { Button } from "./ui/button";
 
@@ -17,6 +17,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { href: "/chat", label: "AI Coach", icon: Rocket },
     { href: "/roadmap", label: "Roadmap", icon: Map },
     { href: "/projects", label: "Projects", icon: Library },
+    { href: "/resume", label: "Resume", icon: FileText },
   ];
 
   return (

@@ -67,6 +67,41 @@ export interface Project {
   category: string;
 }
 
+export interface ResumeAnalysisInput {
+  /** @minLength 1 */
+  resumeText: string;
+  /** @minLength 1 */
+  targetRole: string;
+}
+
+export type ResumeSkillGapImportance = typeof ResumeSkillGapImportance[keyof typeof ResumeSkillGapImportance];
+
+
+export const ResumeSkillGapImportance = {
+  critical: 'critical',
+  important: 'important',
+  'nice-to-have': 'nice-to-have',
+} as const;
+
+export interface ResumeSkillGap {
+  skill: string;
+  importance: ResumeSkillGapImportance;
+  present: boolean;
+}
+
+export interface ResumeAnalysis {
+  /**
+     * @minimum 0
+     * @maximum 100
+     */
+  overallScore: number;
+  summary: string;
+  strengths: string[];
+  improvements: string[];
+  skillGaps: ResumeSkillGap[];
+  keywordSuggestions: string[];
+}
+
 export interface ErrorResponse {
   error: string;
 }

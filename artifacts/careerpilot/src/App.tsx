@@ -9,6 +9,7 @@ import Home from "@/pages/home";
 import Chat from "@/pages/chat";
 import Roadmap from "@/pages/roadmap";
 import Projects from "@/pages/projects";
+import Resume from "@/pages/resume";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ function Router() {
         <Route path="/chat" component={Chat} />
         <Route path="/roadmap" component={Roadmap} />
         <Route path="/projects" component={Projects} />
+        <Route path="/resume" component={Resume} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

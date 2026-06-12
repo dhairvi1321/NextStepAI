@@ -26,6 +26,8 @@ import type {
   HealthStatus,
   ListProjectsParams,
   Project,
+  ResumeAnalysis,
+  ResumeAnalysisInput,
   Roadmap,
   RoadmapInput
 } from './api.schemas';
@@ -260,6 +262,77 @@ export const useGenerateRoadmap = <TError = ErrorType<ErrorResponse>,
         TContext
       > => {
       return useMutation(getGenerateRoadmapMutationOptions(options));
+    }
+
+export const getAnalyzeResumeUrl = () => {
+
+
+
+
+  return `/api/resume/analyze`
+}
+
+/**
+ * @summary Analyze a resume against a target role
+ */
+export const analyzeResume = async (resumeAnalysisInput: ResumeAnalysisInput, options?: RequestInit): Promise<ResumeAnalysis> => {
+
+  return customFetch<ResumeAnalysis>(getAnalyzeResumeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      resumeAnalysisInput,)
+  }
+);}
+
+
+
+
+export const getAnalyzeResumeMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof analyzeResume>>, TError,{data: BodyType<ResumeAnalysisInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof analyzeResume>>, TError,{data: BodyType<ResumeAnalysisInput>}, TContext> => {
+
+const mutationKey = ['analyzeResume'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof analyzeResume>>, {data: BodyType<ResumeAnalysisInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  analyzeResume(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AnalyzeResumeMutationResult = NonNullable<Awaited<ReturnType<typeof analyzeResume>>>
+    export type AnalyzeResumeMutationBody = BodyType<ResumeAnalysisInput>
+    export type AnalyzeResumeMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Analyze a resume against a target role
+ */
+export const useAnalyzeResume = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof analyzeResume>>, TError,{data: BodyType<ResumeAnalysisInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof analyzeResume>>,
+        TError,
+        {data: BodyType<ResumeAnalysisInput>},
+        TContext
+      > => {
+      return useMutation(getAnalyzeResumeMutationOptions(options));
     }
 
 export const getListProjectsUrl = (params?: ListProjectsParams,) => {

@@ -58,6 +58,37 @@ export const GenerateRoadmapResponse = zod.object({
 
 
 /**
+ * @summary Analyze a resume against a target role
+ */
+
+
+
+
+export const AnalyzeResumeBody = zod.object({
+  "resumeText": zod.string().min(1),
+  "targetRole": zod.string().min(1)
+})
+
+export const analyzeResumeResponseOverallScoreMin = 0;
+export const analyzeResumeResponseOverallScoreMax = 100;
+
+
+
+export const AnalyzeResumeResponse = zod.object({
+  "overallScore": zod.number().min(analyzeResumeResponseOverallScoreMin).max(analyzeResumeResponseOverallScoreMax),
+  "summary": zod.string(),
+  "strengths": zod.array(zod.string()),
+  "improvements": zod.array(zod.string()),
+  "skillGaps": zod.array(zod.object({
+  "skill": zod.string(),
+  "importance": zod.enum(['critical', 'important', 'nice-to-have']),
+  "present": zod.boolean()
+})),
+  "keywordSuggestions": zod.array(zod.string())
+})
+
+
+/**
  * @summary Get project recommendations
  */
 export const ListProjectsQueryParams = zod.object({

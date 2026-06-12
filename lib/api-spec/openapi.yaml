@@ -16,6 +16,8 @@ tags:
     description: Career roadmap generation
   - name: projects
     description: Project recommendations
+  - name: resume
+    description: Resume analysis
 paths:
   /healthz:
     get:
@@ -74,6 +76,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Roadmap"
+        "500":
+          description: AI error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /resume/analyze:
+    post:
+      operationId: analyzeResume
+      tags: [resume]
+      summary: Analyze a resume against a target role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResumeAnalysisInput"
+      responses:
+        "200":
+          description: Resume analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResumeAnalysis"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "500":
           description: AI error
           content:
@@ -200,6 +233,56 @@ components:
             type: string
         category:
           type: string
+
+    ResumeAnalysisInput:
+      type: object
+      required: [resumeText, targetRole]
+      properties:
+        resumeText:
+          type: string
+          minLength: 1
+        targetRole:
+          type: string
+          minLength: 1
+
+    ResumeSkillGap:
+      type: object
+      required: [skill, importance, present]
+      properties:
+        skill:
+          type: string
+        importance:
+          type: string
+          enum: [critical, important, nice-to-have]
+        present:
+          type: boolean
+
+    ResumeAnalysis:
+      type: object
+      required: [overallScore, summary, strengths, improvements, skillGaps, keywordSuggestions]
+      properties:
+        overallScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        summary:
+          type: string
+        strengths:
+          type: array
+          items:
+            type: string
+        improvements:
+          type: array
+          items:
+            type: string
+        skillGaps:
+          type: array
+          items:
+            $ref: "#/components/schemas/ResumeSkillGap"
+        keywordSuggestions:
+          type: array
+          items:
+            type: string
 
     ErrorResponse:
       type: object
